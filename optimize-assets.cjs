@@ -1,0 +1,2 @@
+const sharp=require('sharp'),fs=require('fs');
+(async()=>{for(const name of ['fresh','tea','braised','iron','packaging','whole']){await sharp(`public/images/${name}.png`).webp({quality:92,alphaQuality:100}).toFile(`public/images/${name}.webp`);console.log(name,fs.statSync(`public/images/${name}.webp`).size);}let s=fs.readFileSync('app/page.tsx','utf8');s=s.replaceAll('.png','.webp');fs.writeFileSync('app/page.tsx',s);})();
